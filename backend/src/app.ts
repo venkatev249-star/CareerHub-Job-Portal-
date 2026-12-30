@@ -32,7 +32,7 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, cb) => {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/,'')) {
+      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/,''))) {
         return cb(null, true);
       }
       return cb(new Error(`Origin ${origin} not allowed by CORS`));
