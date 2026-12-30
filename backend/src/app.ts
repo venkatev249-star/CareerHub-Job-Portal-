@@ -24,12 +24,15 @@ app.use(
   })
 );
 
-const allowedOrigins = env.FRONTEND_URL.split(',').map((o) => o.trim());
+const allowedOrigins = [
+  ...env.FRONTEND_URL.split(','),
+  'https://careerhub-job-portal-bu5v.onrender.com',
+].map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, cb) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/,'')) {
         return cb(null, true);
       }
       return cb(new Error(`Origin ${origin} not allowed by CORS`));
