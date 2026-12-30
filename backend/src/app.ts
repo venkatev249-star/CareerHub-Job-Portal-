@@ -25,6 +25,7 @@ app.use(
 );
 
 const allowedOrigins = env.FRONTEND_URL.split(',').map((o) => o.trim());
+
 app.use(
   cors({
     origin: (origin, cb) => {
