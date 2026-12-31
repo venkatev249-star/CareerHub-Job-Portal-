@@ -346,7 +346,7 @@ async function main() {
   const existingJobsCount = await prisma.job.count();
   let createdJobs = await prisma.job.findMany({ take: 20 });
 
-  if (existingJobsCount === 0) {
+   {
     const jobsInput = [
       {
         companyId: companies[0].id,
@@ -774,11 +774,16 @@ async function main() {
     ];
 
     createdJobs = [];
-    for (const j of jobsInput) {
-      const created = await prisma.job.create({ data: j });
-      createdJobs.push(created);
-    }
-  }
+
+for (const j of jobsInput) {
+  const created = await prisma.job.upsert({
+    where: { slug: j.slug },
+    update: {},
+    create: j,
+  });
+
+  createdJobs.push(created);
+}
 
   // 6. Applications
   const appSeeds = [
