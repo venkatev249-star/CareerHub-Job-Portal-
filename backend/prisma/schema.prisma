@@ -147,13 +147,13 @@ model RecruiterProfile {
 
   @@index([companyId])
 }
-
 model Job {
+ 
   id                  String          @id @default(cuid())
   companyId           String
   recruiterId         String
   title               String
-  slug                String
+  slug                String          @unique
   description         String          @db.Text
   responsibilities    String[]        @default([])
   requiredSkills      String[]        @default([])

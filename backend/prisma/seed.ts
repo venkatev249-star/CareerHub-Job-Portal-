@@ -346,7 +346,7 @@ async function main() {
   const existingJobsCount = await prisma.job.count();
   let createdJobs = await prisma.job.findMany({ take: 20 });
 
-   {
+   
     const jobsInput = [
       {
         companyId: companies[0].id,
